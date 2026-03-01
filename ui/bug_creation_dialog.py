@@ -1,7 +1,7 @@
 from PyQt6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout,
     QLabel, QLineEdit, QTextEdit, QPushButton,
-    QComboBox, QDateEdit, QMessageBox, QCompleter, QFrame
+    QComboBox, QDateEdit, QMessageBox, QCompleter, QFrame, QWidget
 )
 from PyQt6.QtCore import QDate, Qt, QThread, pyqtSignal
 from PyQt6.QtGui import QIcon
@@ -65,91 +65,121 @@ class PriorityLoadWorker(QThread):
 # Style constants
 # ==========================================================
 
-LABEL_CSS = (
-    "color: #4a4a58; font-size: 10px; letter-spacing: 1.1px; "
-    "font-family: 'Segoe UI', sans-serif; background: transparent;"
-)
-
-_field_base = """
-    background-color: #141416;
-    border: 1px solid #202024;
-    border-radius: 6px;
-    color: #d0d0d8;
-    font-size: 12px;
-    font-family: 'Segoe UI', sans-serif;
+LABEL_CSS = """
+    QLabel {
+        color: #2a2a45;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        font-family: 'Segoe UI', sans-serif;
+        background: transparent;
+    }
 """
 
-LINE_CSS = f"""
-    QLineEdit {{ {_field_base} padding: 0px 10px; }}
-    QLineEdit:focus {{ border: 1px solid #3a8ef6; }}
-    QLineEdit:read-only {{
-        color: #3a3a46;
-        background-color: #0f0f11;
-        border: 1px solid #191920;
-    }}
+LINE_CSS = """
+    QLineEdit {
+        background-color: #0a0a14;
+        border: 1px solid #1a1a2e;
+        border-radius: 6px;
+        color: #8888bb;
+        font-size: 11px;
+        font-family: 'Courier New', monospace;
+        padding: 0px 10px;
+        letter-spacing: 0.3px;
+    }
+    QLineEdit:focus { border: 1px solid #2a4a7c; color: #b0b0cc; }
+    QLineEdit:read-only {
+        color: #2a2a42;
+        background-color: #070710;
+        border: 1px solid #111128;
+    }
 """
 
-TEXT_CSS = f"""
-    QTextEdit {{ {_field_base} padding: 6px 10px; }}
-    QTextEdit:focus {{ border: 1px solid #3a8ef6; }}
-    QScrollBar:vertical {{
-        background: #0f0f11; width: 4px; border-radius: 2px;
-    }}
-    QScrollBar::handle:vertical {{
-        background: #282830; border-radius: 2px; min-height: 16px;
-    }}
-    QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {{ height: 0; }}
+TEXT_CSS = """
+    QTextEdit {
+        background-color: #0a0a14;
+        border: 1px solid #1a1a2e;
+        border-radius: 6px;
+        color: #8888bb;
+        font-size: 11px;
+        font-family: 'Courier New', monospace;
+        padding: 6px 10px;
+        letter-spacing: 0.3px;
+    }
+    QTextEdit:focus { border: 1px solid #2a4a7c; color: #b0b0cc; }
+    QScrollBar:vertical {
+        background: #07070f; width: 4px; border-radius: 2px;
+    }
+    QScrollBar::handle:vertical {
+        background: #1e1e30; border-radius: 2px; min-height: 16px;
+    }
+    QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
 """
 
-_dropdown_shared = f"""
-    background-color: #141416;
-    border: 1px solid #202024;
-    border-radius: 6px;
-    color: #d0d0d8;
-    font-size: 12px;
-    font-family: 'Segoe UI', sans-serif;
-    padding: 0px 10px;
-"""
-
-COMBO_CSS = f"""
-    QComboBox {{ {_dropdown_shared} }}
-    QComboBox:focus, QComboBox:hover {{ border: 1px solid #3a8ef6; }}
-    QComboBox::drop-down {{
+COMBO_CSS = """
+    QComboBox {
+        background-color: #0a0a14;
+        border: 1px solid #1a1a2e;
+        border-radius: 6px;
+        color: #8888bb;
+        font-size: 11px;
+        font-family: 'Courier New', monospace;
+        padding: 0px 10px;
+        letter-spacing: 0.3px;
+    }
+    QComboBox:focus, QComboBox:hover { border: 1px solid #2a4a7c; }
+    QComboBox::drop-down {
         subcontrol-origin: padding; subcontrol-position: top right;
-        width: 26px; border-left: 1px solid #1e1e24;
-        border-top-right-radius: 6px; border-bottom-right-radius: 6px;
-        background-color: #18181c;
-    }}
-    QComboBox::down-arrow {{
-        width: 0; height: 0;
+        width: 24px; border: none; background: transparent;
+    }
+    QComboBox::down-arrow {
         border-left: 4px solid transparent;
         border-right: 4px solid transparent;
-        border-top: 5px solid #50505e;
-    }}
-    QComboBox QAbstractItemView {{
-        background-color: #141416; border: 1px solid #2a2a2e;
-        color: #d0d0d8; font-size: 12px;
-        selection-background-color: #1a3a60; selection-color: #7cb8ff;
+        border-top: 5px solid #333355;
+        width: 0; height: 0;
+    }
+    QComboBox QAbstractItemView {
+        background-color: #0a0a14;
+        border: 1px solid #1a1a28;
+        color: #7f9fff;
+        font-size: 11px;
+        font-family: 'Courier New', monospace;
+        selection-background-color: #111a2e;
+        selection-color: #4cc2ff;
         outline: none;
-    }}
-    QComboBox QAbstractItemView::item {{ padding: 5px 10px; min-height: 22px; }}
+    }
+    QComboBox QAbstractItemView::item {
+        padding: 5px 10px;
+        min-height: 22px;
+        background-color: #0a0a14;
+    }
+    QComboBox QAbstractItemView::item:hover {
+        background-color: #111a2e;
+        color: #4cc2ff;
+    }
 """
 
-DATE_CSS = f"""
-    QDateEdit {{ {_dropdown_shared} }}
-    QDateEdit:focus {{ border: 1px solid #3a8ef6; }}
-    QDateEdit::drop-down {{
+DATE_CSS = """
+    QDateEdit {
+        background-color: #0a0a14;
+        border: 1px solid #1a1a2e;
+        border-radius: 6px;
+        color: #8888bb;
+        font-size: 11px;
+        font-family: 'Segoe UI', sans-serif;
+        padding: 0px 10px;
+    }
+    QDateEdit:focus { border: 1px solid #2a4a7c; }
+    QDateEdit::drop-down {
         subcontrol-origin: padding; subcontrol-position: top right;
-        width: 26px; border-left: 1px solid #1e1e24;
-        border-top-right-radius: 6px; border-bottom-right-radius: 6px;
-        background-color: #18181c;
-    }}
-    QDateEdit::down-arrow {{
-        width: 0; height: 0;
+        width: 24px; border: none; background: transparent;
+    }
+    QDateEdit::down-arrow {
         border-left: 4px solid transparent;
         border-right: 4px solid transparent;
-        border-top: 5px solid #50505e;
-    }}
+        border-top: 5px solid #333355;
+        width: 0; height: 0;
+    }
 """
 
 
@@ -162,12 +192,11 @@ def _lbl(text):
 def _divider():
     f = QFrame()
     f.setFixedHeight(1)
-    f.setStyleSheet("background-color: #191920; border: none;")
+    f.setStyleSheet("QFrame { background-color: #111120; border: none; }")
     return f
 
 
-def _col(*widgets, spacing=4):
-    """Helper: vertical layout for label + field pairs."""
+def _col(*widgets, spacing=5):
     vl = QVBoxLayout()
     vl.setSpacing(spacing)
     vl.setContentsMargins(0, 0, 0, 0)
@@ -188,44 +217,114 @@ class BugCreationDialog(QDialog):
         self.jira = jira_service
         self.project_key = project_key
 
-        self.setWindowTitle("Create Bug")
+        self.setWindowTitle("Create Bug Report")
         self.setWindowIcon(QIcon("assets/app_icon.png"))
-        self.setFixedWidth(800)
-        self.setMinimumHeight(580)
-        self.setMaximumHeight(720)
+        self.setFixedWidth(820)
+        self.setMinimumHeight(600)
+        self.setMaximumHeight(740)
 
         self.setWindowFlags(
             Qt.WindowType.Dialog |
-            Qt.WindowType.CustomizeWindowHint |
-            Qt.WindowType.WindowTitleHint |
-            Qt.WindowType.WindowCloseButtonHint
+            Qt.WindowType.WindowCloseButtonHint |
+            Qt.WindowType.MSWindowsFixedSizeDialogHint
         )
-        self.setStyleSheet("QDialog { background-color: #0e0e10; }")
+
+        self.setStyleSheet("""
+            QDialog { background-color: #0d0d12; border: 1px solid #252535; }
+            QFrame  { background-color: #0d0d12; }
+            QLabel  { background: transparent; }
+        """)
 
         root = QVBoxLayout(self)
-        root.setContentsMargins(26, 20, 26, 18)
+        root.setContentsMargins(0, 0, 0, 0)
         root.setSpacing(0)
 
-        # ── Header ─────────────────────────────────────────────────────────
-        hdr = QLabel("Create Bug")
-        hdr.setStyleSheet(
-            "color: #e8e8f0; font-size: 15px; font-weight: 600; "
-            "font-family: 'Segoe UI', sans-serif; background: transparent;"
-        )
-        root.addWidget(hdr)
+        # ── Top gradient accent bar ───────────
+        accent_bar = QFrame()
+        accent_bar.setFixedHeight(3)
+        accent_bar.setStyleSheet("""
+            QFrame {
+                background: qlineargradient(
+                    x1:0, y1:0, x2:1, y2:0,
+                    stop:0   #0d0d12,
+                    stop:0.2 #4cc2ff,
+                    stop:0.5 #7f9fff,
+                    stop:0.8 #4cc2ff,
+                    stop:1   #0d0d12
+                );
+                border: none;
+            }
+        """)
+        root.addWidget(accent_bar)
 
-        sub = QLabel("Fill in the details to file a new bug report")
-        sub.setStyleSheet(
-            "color: #40404e; font-size: 11px; "
-            "font-family: 'Segoe UI', sans-serif; background: transparent;"
-        )
-        root.addWidget(sub)
+        # ── Badge bar ─────────────────────────
+        badge_bar = QFrame()
+        badge_bar.setFixedHeight(36)
+        badge_bar.setStyleSheet("QFrame { background-color: #0d0d12; border: none; }")
+        bb_layout = QHBoxLayout(badge_bar)
+        bb_layout.setContentsMargins(24, 0, 24, 0)
 
-        root.addSpacing(14)
-        root.addWidget(_divider())
-        root.addSpacing(14)
+        badge = QLabel("◈  CREATE BUG REPORT")
+        badge.setStyleSheet("""
+            QLabel {
+                color: #2a2a48;
+                font-size: 8px;
+                font-weight: 700;
+                letter-spacing: 3px;
+                font-family: 'Segoe UI', sans-serif;
+                background: transparent;
+            }
+        """)
+        bb_layout.addWidget(badge, 0, Qt.AlignmentFlag.AlignVCenter)
+        bb_layout.addStretch()
+        root.addWidget(badge_bar)
 
-        # ── Row 1: Project (narrow) | Assignee (wide) | Issue Type (narrow) ─
+        # ── Heading ───────────────────────────
+        heading_frame = QFrame()
+        heading_frame.setStyleSheet("QFrame { background-color: #0d0d12; border: none; }")
+        heading_layout = QVBoxLayout(heading_frame)
+        heading_layout.setContentsMargins(24, 0, 24, 14)
+        heading_layout.setSpacing(4)
+
+        title = QLabel("Create Bug")
+        title.setStyleSheet("""
+            QLabel {
+                color: #e8e8f0;
+                font-size: 22px;
+                font-weight: 300;
+                letter-spacing: 0.5px;
+                font-family: 'Segoe UI Light', 'Segoe UI', sans-serif;
+                background: transparent;
+            }
+        """)
+        subtitle = QLabel("Fill in the details to file a new bug report")
+        subtitle.setStyleSheet("""
+            QLabel {
+                color: #333355;
+                font-size: 10px;
+                font-weight: 500;
+                font-family: 'Segoe UI', sans-serif;
+                background: transparent;
+            }
+        """)
+        heading_layout.addWidget(title)
+        heading_layout.addWidget(subtitle)
+        root.addWidget(heading_frame)
+
+        # ── Separator ─────────────────────────
+        sep = QFrame()
+        sep.setFixedHeight(1)
+        sep.setStyleSheet("QFrame { background-color: #16161e; border: none; }")
+        root.addWidget(sep)
+
+        # ── Scrollable form body ──────────────
+        form_frame = QFrame()
+        form_frame.setStyleSheet("QFrame { background-color: #0d0d12; border: none; }")
+        form_layout = QVBoxLayout(form_frame)
+        form_layout.setContentsMargins(24, 16, 24, 8)
+        form_layout.setSpacing(10)
+
+        # Row 1: Project | Assignee | Issue Type
         self.project_display = QLineEdit(project_key)
         self.project_display.setReadOnly(True)
         self.project_display.setFixedHeight(30)
@@ -248,29 +347,23 @@ class BugCreationDialog(QDialog):
         r1.addLayout(_col(_lbl("PROJECT"), self.project_display), stretch=0)
         r1.addLayout(_col(_lbl("ASSIGNEE"), self.assignee_dropdown), stretch=3)
         r1.addLayout(_col(_lbl("ISSUE TYPE"), self.issue_type), stretch=0)
+        form_layout.addLayout(r1)
 
-        root.addLayout(r1)
-        root.addSpacing(11)
-
-        # ── Summary ────────────────────────────────────────────────────────
+        # Summary
         self.summary_input = QLineEdit(summary)
         self.summary_input.setFixedHeight(30)
         self.summary_input.setFocus()
         self.summary_input.setStyleSheet(LINE_CSS)
+        form_layout.addLayout(_col(_lbl("SUMMARY"), self.summary_input))
 
-        root.addLayout(_col(_lbl("SUMMARY"), self.summary_input))
-        root.addSpacing(11)
-
-        # ── Description ────────────────────────────────────────────────────
+        # Description
         self.description_input = QTextEdit()
         self.description_input.setPlainText(steps_text)
         self.description_input.setFixedHeight(105)
         self.description_input.setStyleSheet(TEXT_CSS)
+        form_layout.addLayout(_col(_lbl("DESCRIPTION"), self.description_input))
 
-        root.addLayout(_col(_lbl("DESCRIPTION"), self.description_input))
-        root.addSpacing(11)
-
-        # ── Expected | Actual (side by side, compact) ──────────────────────
+        # Expected | Actual
         self.expected_input = QTextEdit()
         self.expected_input.setFixedHeight(58)
         self.expected_input.setStyleSheet(TEXT_CSS)
@@ -283,10 +376,9 @@ class BugCreationDialog(QDialog):
         ea.setSpacing(12)
         ea.addLayout(_col(_lbl("EXPECTED RESULT"), self.expected_input))
         ea.addLayout(_col(_lbl("ACTUAL RESULT"), self.actual_input))
-        root.addLayout(ea)
-        root.addSpacing(11)
+        form_layout.addLayout(ea)
 
-        # ── Reporter | Priority | Start Date | Due Date ────────────────────
+        # Reporter | Priority | Start Date | Due Date
         self.reporter_dropdown = SearchableComboBox()
         self.reporter_dropdown.setFixedHeight(30)
         self.reporter_dropdown.addItem("Loading...")
@@ -319,16 +411,24 @@ class BugCreationDialog(QDialog):
         br.addLayout(_col(_lbl("PRIORITY"), self.priority_dropdown), stretch=1)
         br.addLayout(_col(_lbl("START DATE"), self.start_date), stretch=1)
         br.addLayout(_col(_lbl("DUE DATE"), self.end_date), stretch=1)
-        root.addLayout(br)
+        form_layout.addLayout(br)
 
+        root.addWidget(form_frame)
         root.addStretch()
 
-        # ── Footer ─────────────────────────────────────────────────────────
-        root.addSpacing(14)
-        root.addWidget(_divider())
+        # ── Footer divider ────────────────────
+        root.addSpacing(8)
+        foot_div = QFrame()
+        foot_div.setFixedHeight(1)
+        foot_div.setStyleSheet("QFrame { background-color: #111120; border: none; }")
+        root.addWidget(foot_div)
         root.addSpacing(14)
 
-        btn_row = QHBoxLayout()
+        # ── Footer buttons ────────────────────
+        btn_frame = QFrame()
+        btn_frame.setStyleSheet("QFrame { background-color: #0d0d12; border: none; }")
+        btn_row = QHBoxLayout(btn_frame)
+        btn_row.setContentsMargins(24, 0, 24, 0)
         btn_row.setSpacing(10)
         btn_row.addStretch()
 
@@ -337,33 +437,58 @@ class BugCreationDialog(QDialog):
         self.cancel_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.cancel_btn.setStyleSheet("""
             QPushButton {
-                background-color: #17171a; border: 1px solid #2e2e34;
-                border-radius: 7px; padding: 0px 22px; font-size: 13px;
-                font-family: 'Segoe UI', sans-serif; color: #b0b0bc; min-width: 90px;
+                background-color: #111118;
+                border: 1px solid #1e1e30;
+                border-radius: 7px;
+                padding: 0px 22px;
+                font-size: 11px;
+                font-family: 'Segoe UI', sans-serif;
+                color: #8888aa;
+                letter-spacing: 0.5px;
+                min-width: 90px;
             }
             QPushButton:hover {
-                background-color: #1e1e24; border: 1px solid #3a8ef6; color: #e0e0e8;
+                background-color: #141422;
+                border-color: #4cc2ff;
+                color: #4cc2ff;
             }
+            QPushButton:pressed { background-color: #0e0e1c; }
         """)
 
-        self.create_btn = QPushButton("Create Bug")
+        self.create_btn = QPushButton("▶   Create Bug")
         self.create_btn.setFixedHeight(34)
         self.create_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.create_btn.setStyleSheet("""
             QPushButton {
-                background-color: #0d2a45; border: 1px solid #3a8ef6;
-                border-radius: 7px; padding: 0px 22px; font-size: 13px;
-                font-family: 'Segoe UI', sans-serif; color: #7cb8ff; min-width: 110px;
+                background: qlineargradient(
+                    x1:0, y1:0, x2:1, y2:0,
+                    stop:0 #1a3a5c, stop:1 #1a2a4c
+                );
+                border: 1px solid #2a4a7c;
+                border-radius: 7px;
+                padding: 0px 22px;
+                font-size: 11px;
+                font-family: 'Segoe UI', sans-serif;
+                font-weight: 600;
+                color: #4cc2ff;
+                letter-spacing: 1px;
+                min-width: 120px;
             }
             QPushButton:hover {
-                background-color: #4cc2ff; border: 1px solid #4cc2ff; color: #0a0a0a;
+                background: qlineargradient(
+                    x1:0, y1:0, x2:1, y2:0,
+                    stop:0 #1e4a74, stop:1 #1e3a64
+                );
+                border-color: #4cc2ff;
+                color: #7fd8ff;
             }
-            QPushButton:pressed { background-color: #2aa8e8; }
+            QPushButton:pressed { background-color: #0e1e30; }
         """)
 
         btn_row.addWidget(self.cancel_btn)
         btn_row.addWidget(self.create_btn)
-        root.addLayout(btn_row)
+        root.addWidget(btn_frame)
+        root.addSpacing(16)
 
         self.cancel_btn.clicked.connect(self.reject)
         self.create_btn.clicked.connect(self.validate_and_accept)

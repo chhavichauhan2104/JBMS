@@ -1,9 +1,9 @@
 from PyQt6.QtWidgets import (
-    QDialog, QVBoxLayout, QLabel,
+    QDialog, QVBoxLayout, QHBoxLayout, QLabel,
     QProgressBar, QFrame
 )
-from PyQt6.QtCore import Qt, QTimer, QPropertyAnimation, QEasingCurve
-from PyQt6.QtGui import QIcon, QFont
+from PyQt6.QtCore import Qt, QTimer
+from PyQt6.QtGui import QIcon, QPalette, QColor
 
 
 class RegressionProgressDialog(QDialog):
@@ -11,87 +11,140 @@ class RegressionProgressDialog(QDialog):
     def __init__(self, parent=None):
         super().__init__(parent)
 
-        self.setWindowTitle("Executing Regression Suite")
+        self.setWindowTitle("")
         self.setWindowIcon(QIcon("assets/app_icon.png"))
-        self.setFixedSize(400, 130)  # Fixed size disables both resize AND maximize
-
         self.setWindowModality(Qt.WindowModality.ApplicationModal)
         self.setWindowFlags(
-            Qt.WindowType.Dialog |
-            Qt.WindowType.CustomizeWindowHint |
-            Qt.WindowType.WindowTitleHint |
-            Qt.WindowType.WindowCloseButtonHint
-            # Omitting WindowMaximizeButtonHint disables maximize
+            Qt.WindowType.FramelessWindowHint |
+            Qt.WindowType.Dialog
         )
+        self.setFixedSize(380, 148)
+
+        # Force solid background for frameless window
+        self.setAutoFillBackground(True)
+        pal = self.palette()
+        pal.setColor(QPalette.ColorRole.Window, QColor("#0d0d12"))
+        self.setPalette(pal)
 
         self.setStyleSheet("""
-        QDialog {
-            background-color: #0e0e10;
-            border: 1px solid #2a2a2e;
-            border-radius: 10px;
-        }
-
-        QLabel#title_label {
-            color: #e0e0e0;
-            font-size: 13px;
-            font-family: "Segoe UI", "SF Pro Display", sans-serif;
-            font-weight: 500;
-            letter-spacing: 0.3px;
-        }
-
-        QLabel#sub_label {
-            color: #555560;
-            font-size: 10px;
-            font-family: "Segoe UI", "SF Pro Display", sans-serif;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-        }
-
-        QProgressBar {
-            border: none;
-            border-radius: 3px;
-            background-color: #1c1c20;
-            height: 4px;
-            text-align: center;
-        }
-
-        QProgressBar::chunk {
-            border-radius: 3px;
-            background: qlineargradient(
-                x1:0, y1:0, x2:1, y2:0,
-                stop:0   #3a8ef6,
-                stop:0.5 #7c5cfc,
-                stop:1   #3a8ef6
-            );
-        }
+            QDialog { background-color: #0d0d12; border: 1px solid #252535; }
+            QFrame  { background-color: #0d0d12; }
+            QLabel  { background: transparent; }
         """)
 
-        layout = QVBoxLayout(self)
-        layout.setContentsMargins(32, 26, 32, 26)
-        layout.setSpacing(10)
+        root = QVBoxLayout(self)
+        root.setContentsMargins(0, 0, 0, 0)
+        root.setSpacing(0)
 
-        # Main label
+        # ── Top gradient accent bar ───────────
+        accent_bar = QFrame()
+        accent_bar.setFixedHeight(3)
+        accent_bar.setStyleSheet("""
+            QFrame {
+                background: qlineargradient(
+                    x1:0, y1:0, x2:1, y2:0,
+                    stop:0   #0d0d12,
+                    stop:0.2 #4cc2ff,
+                    stop:0.5 #7f9fff,
+                    stop:0.8 #4cc2ff,
+                    stop:1   #0d0d12
+                );
+                border: none;
+            }
+        """)
+        root.addWidget(accent_bar)
+
+        # ── Badge bar ─────────────────────────
+        badge_bar = QFrame()
+        badge_bar.setFixedHeight(36)
+        badge_bar.setStyleSheet("QFrame { background-color: #0d0d12; border: none; }")
+        badge_layout = QHBoxLayout(badge_bar)
+        badge_layout.setContentsMargins(20, 0, 20, 0)
+
+        badge = QLabel("◈  REGRESSION SUITE")
+        badge.setStyleSheet("""
+            QLabel {
+                color: #2a2a48;
+                font-size: 8px;
+                font-weight: 700;
+                letter-spacing: 3px;
+                font-family: 'Segoe UI', sans-serif;
+                background: transparent;
+            }
+        """)
+        badge_layout.addWidget(badge, 0, Qt.AlignmentFlag.AlignVCenter)
+        root.addWidget(badge_bar)
+
+        # ── Separator ─────────────────────────
+        sep = QFrame()
+        sep.setFixedHeight(1)
+        sep.setStyleSheet("QFrame { background-color: #16161e; border: none; }")
+        root.addWidget(sep)
+
+        # ── Body ──────────────────────────────
+        body = QFrame()
+        body.setStyleSheet("QFrame { background-color: #0d0d12; border: none; }")
+        body_layout = QVBoxLayout(body)
+        body_layout.setContentsMargins(28, 16, 28, 18)
+        body_layout.setSpacing(6)
+
+        # Main message
         self.label = QLabel("Running regression suite. Please wait…")
-        self.label.setObjectName("title_label")
         self.label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        layout.addWidget(self.label)
+        self.label.setStyleSheet("""
+            QLabel {
+                color: #a0a0c8;
+                font-size: 12px;
+                font-weight: 500;
+                font-family: 'Segoe UI', sans-serif;
+                letter-spacing: 0.3px;
+                background: transparent;
+            }
+        """)
+        body_layout.addWidget(self.label)
 
-        # Subtle sub-label
+        # Animated sub-label
         self.sub_label = QLabel("ANALYZING")
-        self.sub_label.setObjectName("sub_label")
         self.sub_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        layout.addWidget(self.sub_label)
+        self.sub_label.setStyleSheet("""
+            QLabel {
+                color: #2a2a48;
+                font-size: 8px;
+                letter-spacing: 2.5px;
+                font-family: 'Segoe UI', sans-serif;
+                background: transparent;
+            }
+        """)
+        body_layout.addWidget(self.sub_label)
 
-        layout.addSpacing(4)
+        body_layout.addSpacing(4)
 
         # Progress bar
         self.progress = QProgressBar()
-        self.progress.setRange(0, 0)       # Indeterminate
-        self.progress.setFixedHeight(4)
+        self.progress.setRange(0, 0)
+        self.progress.setFixedHeight(3)
         self.progress.setTextVisible(False)
-        layout.addWidget(self.progress)
+        self.progress.setStyleSheet("""
+            QProgressBar {
+                border: none;
+                border-radius: 2px;
+                background-color: #111120;
+            }
+            QProgressBar::chunk {
+                border-radius: 2px;
+                background: qlineargradient(
+                    x1:0, y1:0, x2:1, y2:0,
+                    stop:0   #1a3a5c,
+                    stop:0.5 #4cc2ff,
+                    stop:1   #1a3a5c
+                );
+            }
+        """)
+        body_layout.addWidget(self.progress)
 
-        # Animate the sub-label dots for a polished feel
+        root.addWidget(body)
+
+        # ── Dot animation ─────────────────────
         self._dot_count = 0
         self._dot_timer = QTimer(self)
         self._dot_timer.timeout.connect(self._tick_dots)

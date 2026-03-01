@@ -10,7 +10,7 @@ def page(request):
     os.makedirs("bug_videos", exist_ok=True)
     os.makedirs("reports/screenshots", exist_ok=True)
 
-    headless = False  # Later make configurable
+    headless = os.getenv("HEADLESS", "false") == "true"
 
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=headless)

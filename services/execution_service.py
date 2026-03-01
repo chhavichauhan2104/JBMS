@@ -88,7 +88,7 @@ class ExecutionService:
             return latest
 
     @staticmethod
-    def run_regression_suite(project_key, scripts=None):
+    def run_regression_suite(project_key, scripts=None, headless=False):
 
         os.makedirs("reports/screenshots", exist_ok=True)
 
@@ -112,7 +112,7 @@ class ExecutionService:
             "-m",
             "pytest",
             project_folder,
-            "-v",  # 🔥 important
+            "-v",  
             f"--html={report_path}",
             "--self-contained-html"
         ]
@@ -121,12 +121,21 @@ class ExecutionService:
             print("Running regression command:", command)
             print("Regression working directory:", os.getcwd())
             print("Project folder exists:", os.path.exists(project_folder))
+            
+            # Set execution mode environment variable
+            env = os.environ.copy()
+
+            if headless:
+                env["HEADLESS"] = "true"
+            else:
+                env["HEADLESS"] = "false"
 
             result = subprocess.run(
                 command,
                 capture_output=True,
                 text=True,
-                timeout=600
+                timeout=600,
+                env = env
             )
 
             print("\n===== REGRESSION STDOUT =====")

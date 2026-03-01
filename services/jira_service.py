@@ -83,8 +83,8 @@ class JiraService:
 
     def get_project_issues(self, project_key):
         params = {
-            "jql": f'project="{project_key}" ORDER BY created DESC',
-            "fields": ["key"],
+            "jql": f'project="{project_key}" AND issuetype = Bug ORDER BY created DESC',
+            "fields": ["key", "issuetype"],
             "maxResults": 50
         }
 
