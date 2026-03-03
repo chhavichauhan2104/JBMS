@@ -14,9 +14,10 @@ from services.jira_service import JiraService
 from automation.script_generator import generate_structured_script, extract_actions
 from automation.semantic_extractor import SemanticExtractor
 from services.llm_service import LLMService
-from ui.bug_creation_dialog import BugCreationDialog
-from ui.loading_dialog import LoadingDialog
-from ui.select_issue_dialog import SelectIssueDialog
+from ui.dialogs.bug_creation_dialog import BugCreationDialog
+from ui.dialogs.loading_dialog import LoadingDialog
+from ui.dialogs.select_issue_dialog import SelectIssueDialog
+from core.activity_log import add_activity, TYPE_BUG_RECORD, STATUS_CREATED
 
 from automation.codegen_runner import CodegenWorker
 from automation.llm_parser import LLMParser
@@ -502,6 +503,7 @@ class PlaywrightRecorder:
     def __init__(self, project_key, base_url):
         self.project_key = project_key
         self.base_url = base_url
+        self._on_complete = None   # optional callback set by caller
 
         self.jira = JiraService(base_url)
         self.llm = LLMService(model=os.getenv("JBMS_LLM_MODEL", "phi"))
@@ -618,7 +620,6 @@ class PlaywrightRecorder:
             parent_widget,
             show_cancel=False
         )
-        self.codegen_loading.setFixedSize(340, 148)
         self.codegen_loading.show()
 
         self.codegen_worker = CodegenWorker(url, output_file)
@@ -688,7 +689,6 @@ class PlaywrightRecorder:
             parent_widget,
             show_cancel=False
         )
-        self.llm_loading.setFixedSize(340, 148)
         self.llm_loading.show()
 
         from .codegen_runner import CodegenWorker  # lazy safety
@@ -766,7 +766,6 @@ class PlaywrightRecorder:
             parent_widget,
             show_cancel=False
         )
-        self.create_loading.setFixedSize(340, 148)
         self.create_loading.show()
 
         # 🔹 START WORKER THREAD
@@ -817,6 +816,17 @@ class PlaywrightRecorder:
         folder_path = os.path.abspath("bug_scripts")
 
         detail = f"Bug ID: {issue_key}\nScript Name: {script_name}"
+
+        # ── Record activity ───────────────────────────────────
+        add_activity(
+            activity_type=TYPE_BUG_RECORD,
+            status=STATUS_CREATED,
+            project_key=self.project_key,
+            issue_key=issue_key,
+            details=f"Bug created — {script_name}",
+        )
+        if callable(self._on_complete):
+            self._on_complete()
 
         open_folder = show_info_dialog(
             parent_widget,

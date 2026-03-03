@@ -1,0 +1,112 @@
+{
+  "activities": [
+    {
+      "type": "script",
+      "status": "passed",
+      "project_key": "TEST1",
+      "issue_key": "TEST1-20",
+      "details": "Passed \u2014 TEST1-20",
+      "report_path": "reports/TEST1-20_20260303_002104.html",
+      "timestamp": "2026-03-03 00:21:10"
+    },
+    {
+      "type": "script",
+      "status": "passed",
+      "project_key": "TEST1",
+      "issue_key": "TEST1-20",
+      "details": "Passed \u2014 TEST1-20",
+      "report_path": "reports/TEST1-20_20260303_002039.html",
+      "timestamp": "2026-03-03 00:20:46"
+    },
+    {
+      "type": "regression",
+      "status": "failed",
+      "project_key": "TEST1",
+      "issue_key": "",
+      "details": "2 passed, 1 failed \u2014 3 total",
+      "report_path": "reports/TEST1_regression_20260303_000624.html",
+      "timestamp": "2026-03-03 00:06:46"
+    },
+    {
+      "type": "script",
+      "status": "passed",
+      "project_key": "TEST1",
+      "issue_key": "TEST1-19",
+      "details": "Passed \u2014 TEST1-19",
+      "report_path": "reports/TEST1-19_20260303_000010.html",
+      "timestamp": "2026-03-03 00:00:16"
+    },
+    {
+      "type": "regression",
+      "status": "failed",
+      "project_key": "TEST1",
+      "issue_key": "",
+      "details": "1 passed, 5 failed \u2014 4 total",
+      "report_path": "reports/TEST1_regression_20260302_235726.html",
+      "timestamp": "2026-03-02 23:57:45"
+    },
+    {
+      "type": "regression",
+      "status": "failed",
+      "project_key": "TEST1",
+      "issue_key": "",
+      "details": "3 passed, 1 failed \u2014 4 total",
+      "report_path": "reports/TEST1_regression_20260302_235317.html",
+      "timestamp": "2026-03-02 23:53:45"
+    },
+    {
+      "type": "script",
+      "status": "passed",
+      "project_key": "TEST1",
+      "issue_key": "TEST1-19",
+      "details": "Passed \u2014 TEST1-19",
+      "report_path": "reports/TEST1-19_20260302_235256.html",
+      "timestamp": "2026-03-02 23:53:02"
+    },
+    {
+      "type": "script",
+      "status": "passed",
+      "project_key": "TEST1",
+      "issue_key": "TEST1-20",
+      "details": "Passed \u2014 TEST1-20",
+      "report_path": "reports/TEST1-20_20260302_235214.html",
+      "timestamp": "2026-03-02 23:52:19"
+    },
+    {
+      "type": "script",
+      "status": "failed",
+      "project_key": "TEST1",
+      "issue_key": "TEST1-21",
+      "details": "Failed \u2014 TEST1-21",
+      "report_path": "reports/TEST1-21_20260302_235149.html",
+      "timestamp": "2026-03-02 23:52:00"
+    },
+    {
+      "type": "script",
+      "status": "passed",
+      "project_key": "TEST1",
+      "issue_key": "TEST1-19",
+      "details": "Passed \u2014 TEST1-19",
+      "report_path": "reports/TEST1-19_20260302_235124.html",
+      "timestamp": "2026-03-02 23:51:29"
+    },
+    {
+      "type": "script",
+      "status": "passed",
+      "project_key": "TEST1",
+      "issue_key": "TEST1-19",
+      "details": "Passed \u2014 TEST1-19",
+      "report_path": "reports/TEST1-19_20260302_235105.html",
+      "timestamp": "2026-03-02 23:51:11"
+    },
+    {
+      "type": "regression",
+      "status": "failed",
+      "project_key": "TEST1",
+      "issue_key": "",
+      "details": "3 passed, 1 failed \u2014 4 total",
+      "report_path": "reports/TEST1_regression_20260302_235011.html",
+      "timestamp": "2026-03-02 23:50:39"
+    }
+  ]
+}
